@@ -1,0 +1,26 @@
+name: APK derle
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip dosyasini ac
+        run: |
+          mkdir work
+          unzip -q proje.zip -d work
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.10.2
+      - name: Derle
+        working-directory: work/HentaiTurk-Mihon
+        run: gradle :src:assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HentaiTurk-apk
+          path: work/HentaiTurk-Mihon/src/build/outputs/apk/debug/*.apk
